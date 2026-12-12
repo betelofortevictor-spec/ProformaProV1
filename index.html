@@ -1,6 +1,13 @@
 ﻿<!DOCTYPE html>
 <html lang="pt">
 <head>
+<script>
+if (location.search.includes('reset=1')) {
+  localStorage.clear();
+  if ('caches' in window) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
+  history.replaceState({}, '', location.pathname);
+}
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProformaPro - Sistema de Cotações e Faturas</title>
@@ -662,3 +669,4 @@
   </script>
 </body>
 </html>
+
